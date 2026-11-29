@@ -1,0 +1,9 @@
+{
+    "application": "GhostCorp",
+    "environment": "production",
+    "build_system": "GitHub Actions",
+    "artifact": "ghostcorp.zip",
+    "artifact_retention_days": 30,
+    "deployment_region": "ap-south-1",
+    "deployment_status": "active"
+}

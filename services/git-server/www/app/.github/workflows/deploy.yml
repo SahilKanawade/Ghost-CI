@@ -1,0 +1,38 @@
+name: GhostCorp CI Deploy
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build application package
+        run: |
+          mkdir -p build
+          zip -r build/ghostcorp.zip src public README.md deployment.json
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ghostcorp-build-${{ github.run_number }}
+          path: build/ghostcorp.zip
+          retention-days: 30
+
+      - name: Deployment notification
+        run: |
+          echo "GhostCorp build completed."
+          echo "Artifact: ghostcorp-build-${GITHUB_RUN_NUMBER}"

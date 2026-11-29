@@ -1,0 +1,42 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Organizer-only materials
+/backups/
+/challenge-data/
+/scripts/
+
+# Participant testing workspaces
+/participant-test/
+/participant-ai-test/
+/participant-final-test/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Build output
+dist/
+build/
+!/services/artifact-server/www/logs/deploy.log
