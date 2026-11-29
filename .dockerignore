@@ -1,0 +1,15 @@
+.git
+.git/**
+backups/
+challenge-data/
+scripts/
+participant-test/
+participant-ai-test/
+participant-final-test/
+venv/
+.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+.env
+.env.*

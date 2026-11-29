@@ -1,10 +1,10 @@
-import base64
+﻿import base64
 import hashlib
 import hmac
 import json
 import os
 import time
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
 
@@ -123,6 +123,12 @@ class VaultHandler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = HTTPServer(("0.0.0.0", 8000), VaultHandler)
+    server = ThreadingHTTPServer(
+        ("0.0.0.0", 8000),
+        VaultHandler
+    )
+
     print("[+] GhostCorp Vault API listening on port 8000")
+    print("[+] Concurrent request handling enabled")
+
     server.serve_forever()
