@@ -1,9 +1,740 @@
-<!DOCTYPE html>
-<html>
-<head><title>GhostCorp</title></head>
-<body style="background:#080c14;color:white;font-family:Arial;text-align:center;padding:100px">
-<h1>GhostCorp</h1>
-<h2>Future of Secure Deployment</h2>
-<p>Main corporate website is operational.</p>
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080d19">
+    <meta name="description" content="GhostCorp — Secure infrastructure, intelligent automation and next-generation deployment engineering.">
+
+    <title>GhostCorp | Secure Infrastructure Engineering</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #080d19;
+            --surface: #101a2b;
+            --surface-light: #142239;
+            --border: rgba(148, 173, 211, 0.13);
+            --text: #edf4ff;
+            --muted: #91a2bb;
+            --blue: #4389ff;
+            --cyan: #39d5ed;
+            --green: #45d6a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at 50% -20%, rgba(43, 105, 211, 0.19), transparent 48%),
+                radial-gradient(ellipse at 90% 55%, rgba(25, 163, 196, 0.07), transparent 35%),
+                var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1160px, calc(100% - 48px));
+            margin: auto;
+        }
+
+        .navbar {
+            height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: -0.7px;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 20px;
+            background: linear-gradient(135deg, #4389ff, #26c4dc);
+            box-shadow: 0 0 25px rgba(67, 137, 255, 0.28);
+        }
+
+        .brand span:last-child {
+            color: #70b8ff;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            transition: color .2s;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .nav-status {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 14px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            color: #b7c7dc;
+            font-size: 12px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 10px var(--green);
+        }
+
+        .hero {
+            min-height: 555px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 55px;
+            padding-top: 75px;
+            padding-bottom: 85px;
+        }
+
+        .hero-content {
+            max-width: 680px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 13px;
+            border: 1px solid rgba(67, 137, 255, .27);
+            background: rgba(67, 137, 255, .08);
+            border-radius: 30px;
+            color: #8ebcff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow-mark {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 10px var(--cyan);
+        }
+
+        h1 {
+            margin-top: 27px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(43px, 6.3vw, 72px);
+            line-height: 1.08;
+            letter-spacing: -3.5px;
+            font-weight: 700;
+        }
+
+        .gradient-text {
+            background: linear-gradient(100deg, #65a5ff, #4bd6e8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-description {
+            max-width: 580px;
+            margin-top: 24px;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 34px;
+        }
+
+        .button {
+            min-height: 47px;
+            padding: 0 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: transform .2s, background .2s;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        .button-primary {
+            color: white;
+            background: linear-gradient(110deg, #397ef0, #258edc);
+            box-shadow: 0 8px 25px rgba(47, 120, 235, .2);
+        }
+
+        .button-secondary {
+            color: #d7e5f8;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, .025);
+        }
+
+        .hero-visual {
+            position: relative;
+            width: 350px;
+            min-width: 300px;
+            height: 340px;
+            display: grid;
+            place-items: center;
+        }
+
+        .orb {
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(53, 142, 255, .22), rgba(34, 192, 223, .06) 48%, transparent 70%);
+            filter: blur(5px);
+        }
+
+        .core {
+            position: relative;
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(88, 165, 255, .32);
+            background: radial-gradient(circle at 35% 30%, #203f6b, #101b30 68%);
+            box-shadow:
+                0 0 55px rgba(47, 126, 255, .18),
+                inset 0 0 40px rgba(52, 139, 255, .13);
+        }
+
+        .core-inner {
+            width: 125px;
+            height: 125px;
+            border: 1px solid rgba(80, 190, 245, .35);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: #8cc9ff;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            text-shadow: 0 0 25px #4389ff;
+        }
+
+        .orbit {
+            position: absolute;
+            width: 310px;
+            height: 125px;
+            border: 1px solid rgba(83, 164, 255, .27);
+            border-radius: 50%;
+            transform: rotate(-32deg);
+        }
+
+        .orbit.two {
+            transform: rotate(55deg);
+            width: 290px;
+            height: 145px;
+            border-color: rgba(57, 213, 237, .2);
+        }
+
+        .visual-label {
+            position: absolute;
+            bottom: 5px;
+            color: #8da6c6;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section {
+            padding: 72px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-heading {
+            margin-bottom: 34px;
+        }
+
+        .section-heading .eyebrow {
+            margin-bottom: 17px;
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(26px, 3.5vw, 36px);
+            letter-spacing: -1px;
+        }
+
+        .section-description {
+            margin-top: 11px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            min-height: 205px;
+            padding: 26px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: linear-gradient(145deg, rgba(20, 34, 57, .88), rgba(13, 23, 39, .8));
+            transition: transform .25s, border-color .25s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(67, 137, 255, .42);
+        }
+
+        .card-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            margin-bottom: 21px;
+            color: #79b9ff;
+            background: rgba(67, 137, 255, .12);
+            font-size: 20px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 17px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .resource-panel {
+            padding: 30px;
+            border: 1px solid rgba(67, 137, 255, .2);
+            border-radius: 14px;
+            background:
+                radial-gradient(ellipse at 90% 20%, rgba(49, 132, 236, .11), transparent 40%),
+                #101b2d;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .resource-panel h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 19px;
+        }
+
+        .resource-panel p {
+            max-width: 670px;
+            margin-top: 9px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .resource-tag {
+            white-space: nowrap;
+            color: #82baff;
+            border: 1px solid rgba(67, 137, 255, .25);
+            border-radius: 7px;
+            padding: 10px 13px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        footer {
+            margin-top: 45px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-content {
+            min-height: 90px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            color: #73859e;
+            font-size: 12px;
+        }
+
+        .footer-brand {
+            color: #b7c9e2;
+            font-weight: 700;
+        }
+
+        @media (max-width: 850px) {
+            .hero {
+                min-height: auto;
+                padding-top: 75px;
+                padding-bottom: 65px;
+            }
+
+            .hero-visual {
+                width: 270px;
+                min-width: 250px;
+                transform: scale(.85);
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                width: min(100% - 34px, 1160px);
+            }
+
+            .navbar {
+                height: 70px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .nav-status {
+                font-size: 10px;
+                padding: 8px 10px;
+            }
+
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+                padding-top: 65px;
+            }
+
+            h1 {
+                font-size: 46px;
+                letter-spacing: -2px;
+            }
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+            .hero-visual {
+                align-self: center;
+                margin-top: 5px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                min-height: 175px;
+            }
+
+            .resource-panel {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 24px;
+            }
+
+            .footer-content {
+                padding: 22px 0;
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: center;
+            }
+
+            .section {
+                padding: 55px 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="container">
+        <nav class="navbar" aria-label="Main navigation">
+
+            <a href="#" class="brand" aria-label="GhostCorp home">
+                <span class="brand-icon">G</span>
+                <span>GHOST<span>CORP</span></span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#platform">Platform</a>
+                <a href="#infrastructure">Infrastructure</a>
+                <a href="#company">Company</a>
+            </div>
+
+            <div class="nav-status">
+                <span class="status-dot"></span>
+                Infrastructure Online
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="container hero">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="eyebrow-mark"></span>
+                    Engineering the Future
+                </div>
+
+                <h1>
+                    Build Secure.<br>
+                    Deploy <span class="gradient-text">Smarter.</span>
+                </h1>
+
+                <p class="hero-description">
+                    GhostCorp engineers intelligent infrastructure for modern
+                    software delivery. We combine secure development practices,
+                    automated deployment pipelines and resilient systems to
+                    move technology forward.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#platform" class="button button-primary">
+                        Explore Platform &nbsp; →
+                    </a>
+
+                    <a href="#infrastructure" class="button button-secondary">
+                        Our Infrastructure
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="hero-visual" aria-label="GhostCorp technology graphic">
+
+                <div class="orb"></div>
+                <div class="orbit"></div>
+                <div class="orbit two"></div>
+
+                <div class="core">
+                    <div class="core-inner">G</div>
+                </div>
+
+                <div class="visual-label">Secure by Architecture</div>
+
+            </div>
+
+        </section>
+
+        <section class="section" id="platform">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="eyebrow">Our Capabilities</div>
+
+                    <h2>Technology built for reliability.</h2>
+
+                    <p class="section-description">
+                        A unified engineering approach to secure, scalable
+                        and intelligent software infrastructure.
+                    </p>
+
+                </div>
+
+                <div class="grid">
+
+                    <article class="card">
+                        <div class="card-icon">⌘</div>
+                        <h3>CI/CD Automation</h3>
+                        <p>
+                            Streamlined build and deployment workflows
+                            designed for consistent software delivery.
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon">⬡</div>
+                        <h3>Security Engineering</h3>
+                        <p>
+                            Security-focused development, access controls
+                            and infrastructure protection.
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon">◈</div>
+                        <h3>Cloud Infrastructure</h3>
+                        <p>
+                            Flexible infrastructure and deployment
+                            environments for modern applications.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="section" id="infrastructure">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="eyebrow">Engineering Operations</div>
+
+                    <h2>Built on connected systems.</h2>
+
+                    <p class="section-description">
+                        Our engineering environment brings source management,
+                        build automation and deployment operations together.
+                    </p>
+
+                </div>
+
+                <div class="grid">
+
+                    <article class="card">
+                        <div class="card-icon">⌘</div>
+                        <h3>Source Management</h3>
+                        <p>
+                            Version-controlled development and traceable
+                            source code history.
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon">▤</div>
+                        <h3>Build Operations</h3>
+                        <p>
+                            Automated build execution, release tracking
+                            and deployment records.
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon">◉</div>
+                        <h3>Artifact Management</h3>
+                        <p>
+                            Organized build outputs, release packages
+                            and historical deployment archives.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="section" id="company">
+
+            <div class="container">
+
+                <div class="resource-panel">
+
+                    <div>
+                        <h3>Internal Developer Resources</h3>
+
+                        <p>
+                            Engineering teams maintain dedicated resources
+                            for build records, deployment documentation and
+                            archived release artifacts. Historical build
+                            information is retained within the internal
+                            Continuous Integration infrastructure.
+                        </p>
+                    </div>
+
+                    <div class="resource-tag">
+                        ENGINEERING OPERATIONS
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+
+            <div>
+                <span class="footer-brand">GHOSTCORP</span>
+                <span> &nbsp;|&nbsp; Secure Infrastructure Engineering</span>
+            </div>
+
+            <div>
+                © 2026 GhostCorp. All rights reserved.
+            </div>
+
+        </div>
+    </footer>
+
 </body>
 </html>

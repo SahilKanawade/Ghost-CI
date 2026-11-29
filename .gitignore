@@ -40,3 +40,5 @@ desktop.ini
 dist/
 build/
 !/services/artifact-server/www/logs/deploy.log
+
+competition-clean-test/
